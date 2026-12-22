@@ -1,0 +1,5 @@
+{
+  "repository": "https://github.com/Xposed-Modules-Repo/io.github.gkeyes.themeimport",
+  "commit": "1560c58521a028de0355d555269dd36300a2910a",
+  "note": "This repository only contains module metadata/docs (README.md, SUMMARY, SIGNING-CERT-SHA256.txt). The full module source lives in gkeyes/LSPosed-Modules under modules/theme-import/18fold."
+}

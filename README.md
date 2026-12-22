@@ -4,6 +4,10 @@ LSPosed 主题导入与混搭模块（`io.github.gkeyes.themeimport`，18 Fold /
 
 基于 [gkeyes/LSPosed-Modules](https://github.com/gkeyes/LSPosed-Modules) 的 `theme-import/18fold` `0.13.0-api102`，用于让旧版 MTZ 主题的状态栏 / 通知栏资源正常参与「模块混搭」，并绕过 HyperOS 4 上主题管理器的 DRM 校验。
 
+本仓库包含完整的模块源码工程（`module/`，含本次全部改动）、上游完整源码快照（`upstream/`）、以及可复现构建已签名 APK 的 smali 补丁与脚本。
+
+> 上游 [Xposed-Modules-Repo/io.github.gkeyes.themeimport](https://github.com/Xposed-Modules-Repo/io.github.gkeyes.themeimport) 仅为模块发布页（README / SUMMARY / 签名指纹），完整源码在 [gkeyes/LSPosed-Modules](https://github.com/gkeyes/LSPosed-Modules)；两者都已收录在 `upstream/`。
+
 > 仅供个人学习与自用测试。主题素材版权归原作者所有，请勿分发付费主题。
 
 ## 改动内容
@@ -28,19 +32,27 @@ HyperOS 4 下 `ApplyThemeTask` 传入的 `applyCodeSet` 为 `[miui.systemui.plug
 ## 目录结构
 
 ```
+module/                  完整模块源码工程（Gradle 项目，含全部改动）
+  app/src/main/java/io/github/gkeyes/themeimport/
+    ImportHook.java            导入入口修复
+    DrmHook.java               DRM 放行
+    MixFixHook.java            状态栏/通知栏混搭修复
+    CatalogConfig.java、MixHook.java、PhoneCatalogHook.java、
+    DesktopWidgetCatalogHook.java、SettingsActivity.java、SettingsApp.java
+  app/src/main/res/、app/src/main/resources/、app/build.gradle、build.gradle 等
+  FORK-NOTES.md            相对上游的修改说明
+upstream/
+  xposed-modules-repo/     发布页仓库快照（README、SUMMARY、签名指纹）
+  lsposed-modules/modules/theme-import/18fold/   上游完整源码快照（未修改）
 base/                    上游原始模块 APK（构建基底，0.13.0-api102）
-patches/smali/           相对基底修改/新增的 smali 文件
+patches/smali/           相对基底修改/新增的 smali 文件（与已发布 APK 一致）
   io/github/gkeyes/themeimport/
-    ImportHook.smali            导入入口修复
-    DrmHook.smali               DRM 放行
-    MixFixHook.smali            状态栏/通知栏混搭修复
-    MixFixHook$X2Runner.smali   混搭状态标记
-    MixFixHook$RuntimeAlias.smali  运行时别名
-    MixFixHook$ApplyFlagHook.smali 配置变更标志
-upstream-18fold/         上游 18fold 模块 Java 源码（参考）
+    ImportHook.smali
+    DrmHook.smali
+    MixFixHook.smali、MixFixHook$X2Runner.smali、MixFixHook$RuntimeAlias.smali、MixFixHook$ApplyFlagHook.smali
 tools/lib/               smali / baksmali 2.5.2 及依赖
-release/                 已签名发布 APK
-build.sh                 一键构建脚本
+release/                 已签名发布 APK 与 SHA256SUMS
+build.sh                 一键从 base + patches 构建 APK
 ```
 
 ## 构建

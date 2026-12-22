@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/gkeyes/LSPosed-Modules",
+  "path": "modules/theme-import/18fold",
+  "module": "io.github.gkeyes.themeimport",
+  "version": "0.13.0-api102",
+  "note": "Pristine snapshot of the 18 Fold module project used as the base for module/ and patches/smali/."
+}
