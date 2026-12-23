@@ -67,16 +67,50 @@
 
 # virtual methods
 .method public intercept(Lio/github/libxposed/api/XposedInterface$Chain;)Ljava/lang/Object;
-    .registers 2
+    .registers 4
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Throwable;
         }
     .end annotation
 
-    iget-object p1, p0, Lio/github/gkeyes/themeimport/DrmHook;->success:Ljava/lang/Object;
+    const/4 v0, 0x1
 
-    return-object p1
+    invoke-interface {p1, v0}, Lio/github/libxposed/api/XposedInterface$Chain;->getArg(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-nez v0, :cond_10
+
+    invoke-interface {p1}, Lio/github/libxposed/api/XposedInterface$Chain;->proceed()Ljava/lang/Object;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_10
+    instance-of v1, v0, Ljava/lang/String;
+
+    if-eqz v1, :cond_24
+
+    check-cast v0, Ljava/lang/String;
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_24
+
+    invoke-interface {p1}, Lio/github/libxposed/api/XposedInterface$Chain;->proceed()Ljava/lang/Object;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_24
+    iget-object v0, p0, Lio/github/gkeyes/themeimport/DrmHook;->success:Ljava/lang/Object;
+
+    return-object v0
 .end method
 
 .method public onModuleLoaded(Lio/github/libxposed/api/XposedModuleInterface$ModuleLoadedParam;)V

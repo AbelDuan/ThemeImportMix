@@ -73,6 +73,7 @@ KEYSTORE=/path/to/key.jks KS_PASS=*** KEY_ALIAS=fix sh build.sh
 
 ## 发布版本
 
-- `v0.13.0-api102-mix.3`：状态栏混搭即时生效（applyFlag + 运行时别名）。
-  - `release/ThemeImportMix-v0.13.0-api102-mix.3.apk`
+- `v0.13.0-api102-mix.4`：修复仅单独应用字体时被误判 `apply failed` 并自动回退 MiSans 的问题（DRM hook 现在只对真实资源哈希生效，空/空哈希的探测调用放行原逻辑）。新增字体 v6 字重标定配套。
+  - `release/ThemeImportMix-v0.13.0-api102-mix.4.apk`
   - SHA-256 见 `release/SHA256SUMS` 与 GitHub Release。
+- `v0.13.0-api102-mix.3`：状态栏混搭即时生效（applyFlag + 运行时别名）。

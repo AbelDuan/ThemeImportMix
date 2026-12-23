@@ -47,6 +47,16 @@ public final class DrmHook extends XposedModule {
         hook(method)
                 .setId("themedrm.isLegal")
                 .setExceptionMode(ExceptionMode.PROTECTIVE)
-                .intercept(chain -> success);
+                .intercept(chain -> {
+                    // The theme manager probes its free/trial logic with a dummy
+                    // resource whose hash is null/empty; forcing DRM_SUCCESS there
+                    // makes font-only applies fail ("apply failed") and revert
+                    // to MiSans. Only bypass checks for real assets.
+                    Object asset = chain.getArg(1);
+                    if (asset == null || (asset instanceof String && ((String) asset).isEmpty())) {
+                        return chain.proceed();
+                    }
+                    return success;
+                });
     }
 }

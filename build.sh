@@ -64,7 +64,7 @@ echo "[5/5] align + sign"
 "$BT/zipalign" -f -p 4 "$BUILD/unsigned.apk" "$BUILD/aligned.apk"
 
 if [ -n "${KEYSTORE:-}" ]; then
-  OUT="$DIST/ThemeImportMix-v0.13.0-api102-mix.3.apk"
+  OUT="$DIST/ThemeImportMix-v0.13.0-api102-mix.4.apk"
   KS_ARGS="--ks $KEYSTORE"
   [ -n "${KS_PASS:-}" ] && KS_ARGS="$KS_ARGS --ks-pass env:KS_PASS"
   [ -n "${KEY_ALIAS:-}" ] && KS_ARGS="$KS_ARGS --ks-key-alias $KEY_ALIAS"
@@ -73,7 +73,7 @@ if [ -n "${KEYSTORE:-}" ]; then
   "$BT/apksigner" sign $KS_ARGS --out "$OUT" "$BUILD/aligned.apk"
   echo "Signed APK: $OUT"
 else
-  OUT="$DIST/ThemeImportMix-v0.13.0-api102-mix.3-unsigned.apk"
+  OUT="$DIST/ThemeImportMix-v0.13.0-api102-mix.4-unsigned.apk"
   cp "$BUILD/aligned.apk" "$OUT"
   echo "Unsigned APK: $OUT (set KEYSTORE/KS_PASS/KEY_ALIAS to sign)"
 fi
